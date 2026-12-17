@@ -78,6 +78,7 @@ function Select-RomFileDialog {
         $dlg.Title = "Selecciona tu archivo ROM de Super Mario 64 (.z64)"
         $dlg.Filter = "ROM de Nintendo 64 (*.z64)|*.z64|Todos los archivos (*.*)|*.*"
         $dlg.InitialDirectory = Join-Path $env:USERPROFILE "Downloads"
+        $dlg.ShowHelp = $true
         if ($dlg.ShowDialog($owner) -eq [System.Windows.Forms.DialogResult]::OK) {
             return $dlg.FileName
         }
@@ -147,11 +148,17 @@ if (Test-Path $targetRom) {
     Write-Host "  -> [OK] baserom.us.z64 ya existe en $installDir" -ForegroundColor Green
 } else {
     $scriptDir = if ($PSScriptRoot) { $PSScriptRoot } elseif ($MyInvocation.MyCommand.Path) { Split-Path -Parent $MyInvocation.MyCommand.Path } else { "" }
+    $desktopDir = [Environment]::GetFolderPath("Desktop")
+    $docsDir = [Environment]::GetFolderPath("MyDocuments")
     $searchDirs = @(
         (Get-Location).Path,
         $scriptDir,
         (Join-Path $env:USERPROFILE "Downloads"),
         (Join-Path $env:USERPROFILE "Downloads\roms"),
+        $desktopDir,
+        (Join-Path $desktopDir "roms"),
+        $docsDir,
+        (Join-Path $docsDir "roms"),
         (Join-Path $env:USERPROFILE "Desktop"),
         (Join-Path $env:USERPROFILE "Desktop\roms"),
         (Join-Path $env:USERPROFILE "Documents"),
@@ -199,9 +206,9 @@ if (Test-Path $targetRom) {
     Write-Host "  -> [OK] ROM copiada desde: $romFound" -ForegroundColor Green
 }
 
-# 4. Lanzar el juego
+# 4. Lanzar el juego completamente independiente de la consola
 Write-Host "[4/4] Iniciando Super Mario 64 Coop Deluxe..." -ForegroundColor Cyan
-Start-Process -FilePath $exePath -WorkingDirectory $installDir -RedirectStandardOutput "NUL" -RedirectStandardError "NUL"
+Start-Process -FilePath "cmd.exe" -ArgumentList "/c start `"`" /D `"$installDir`" `"$exePath`"" -WindowStyle Hidden
 
 Show-InfoDialog `
     -Title "Listo para jugar" `
