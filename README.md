@@ -10,7 +10,7 @@ Instalador automático en una línea para **Windows** que descarga el port de PC
 Abre **PowerShell** en Windows, pega esta línea y pulsa **"Sí"**:
 
 ```powershell
-irm https://raw.githubusercontent.com/sanjurjogon-crypto/sm64coopdx-autoinstaller/main/instalar.ps1 | iex
+irm https://raw.githubusercontent.com/gonsalvo501/sm64coopdx-autoinstaller/main/instalar.ps1 | iex
 ```
 
 *(O si prefieres descargar el repositorio, descomprime el ZIP y haz doble clic en **`Instalar.bat`**).*
